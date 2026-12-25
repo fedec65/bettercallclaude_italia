@@ -31,6 +31,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_validate
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # /percorso-legale — Lavora Un Ticket Decisionale
@@ -76,7 +78,8 @@ chat dai il riassunto della risoluzione e la frontiera aggiornata. Vedi `skills/
 3. **Risolvi per tipo:**
    - **research (AFK)**: agente researcher + MCP nell'ordine di priorita' standard
      (cassazione → normattiva → corte-costituzionale → giustizia-amministrativa → eur-lex-ita);
-     memo in `assets/`; ogni citazione validata via `legal-citations-ita_validate` (R1), quote
+     memo in `assets/`; ogni citazione controllata nel formato via `legal-citations-ita_validate`
+     e, per gli atti normativi, nell'esistenza via `citation-verify-ita_check_existence` (R1), quote
      verbatim (R2); pre-check privacy secondo la modalita' della mappa e il `classifier`.
    - **grilling (HITL)**: conversazione con l'avvocato, una domanda alla volta. Fatti del
      cliente, priorita', propensione al rischio — **mai rispondere al posto dell'umano**.

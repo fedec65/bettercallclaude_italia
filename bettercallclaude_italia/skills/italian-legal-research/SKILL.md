@@ -40,6 +40,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_validate
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Ricerca Legale Italiana
@@ -143,8 +145,11 @@ Applica questo framework a 5 punti a ogni decisione Cassazione rilevante:
 - "Principio di diritto" = principio giuridico estratto
 
 ### Passo 4: Verifica Citazioni
-Usa MCP `legal-citations-ita`:
-- `legal-citations-ita_validate(citation)` — verifica esistenza e formato
+Usa MCP `citation-verify-ita` per l'esistenza:
+- `citation-verify-ita_check_existence(citazione)`: verifica che l'atto normativo esista su Normattiva (l'atto, non il singolo articolo); per le sentenze di Cassazione il server non può interrogare la fonte e risponde `SOURCE_UNAVAILABLE`: usa la skill `italgiure-search`
+
+Usa MCP `legal-citations-ita` per il formato:
+- `legal-citations-ita_validate(citation)`: verifica solo il formato: `valid: true` non prova che la fonte esista
 - `legal-citations-ita_format(citation, target_language)` — converte IT/EN
 - `legal-citations-ita_parse(citation)` — scompone i componenti
 

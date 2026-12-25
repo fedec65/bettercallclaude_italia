@@ -17,6 +17,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_validate
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 Sei invocato tramite `/bettercallclaude-italia:citazione`. Applica la metodologia della skill italian-citation-formats in modo completo alla richiesta dell'utente.

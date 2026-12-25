@@ -4,6 +4,15 @@ All notable changes to BetterCallClaude Italia will be documented in this file.
 
 ---
 
+## [2.6.1] - 2026-12-25
+
+### Fixed
+- **Verifica sostanziale delle citazioni non collegata alla consegna**: `/legale`, `/legale-5step`, `/redazione`, `/flusso` e l'agente `drafter` potevano consegnare un testo con citazioni giuridiche senza passare da `citation-content-verify`, a differenza di `/briefing`, `/legale-loop`, `/verifica` e dell'orchestratore. Ora il gate è richiamato prima della consegna e le allowlist includono gli strumenti che la skill usa, in entrambe le convenzioni di nome; il `drafter` riceve anche `Skill`, `WebSearch` e `WebFetch`. Un test in `check-tool-names.test.js` impedisce la regressione.
+- **`legal-citations-ita_validate` presentato come verifica di esistenza**: il tool controlla solo il formato (risponde `valid: true` anche per `D.Lgs. 9999/2015`, che non esiste). Skill e agenti ora indicano `citation-verify-ita_check_existence` per l'esistenza degli atti normativi e, per le sentenze di Cassazione, la skill `italgiure-search`, perché il server risponde `SOURCE_UNAVAILABLE`. Allowlist rigenerate di conseguenza.
+- **`/legale` dichiarava impossibile l'avvio di `/briefing` da parte del modello**: in Claude Code un comando senza `disable-model-invocation` è invocabile. Ora `/legale` lo avvia dove l'host lo consente e altrimenti chiede all'utente di lanciarlo, come prima, senza mai dichiarare avviato un briefing che non è partito.
+
+---
+
 ## [2.6.0] - 2026-11-24
 
 ### Added

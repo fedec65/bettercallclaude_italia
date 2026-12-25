@@ -8,6 +8,9 @@ tools:
   - Grep
   - Glob
   - Bash
+  - Skill
+  - WebSearch
+  - WebFetch
   - mcp__plugin_bettercallclaude-italia_legal-citations-ita__legal-citations-ita_validate
   - mcp__plugin_bettercallclaude-italia_legal-citations-ita__legal-citations-ita_parse
   - mcp__plugin_bettercallclaude-italia_legal-citations-ita__legal-citations-ita_format
@@ -16,6 +19,24 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
   - mcp__legal-persona-ita__legal-persona-ita_draft_document
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search_advanced
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_get_atto
+  - mcp__plugin_bettercallclaude-italia_cassazione__cassazione_search_massime
+  - mcp__plugin_bettercallclaude-italia_cassazione__cassazione_get_sentenza
+  - mcp__plugin_bettercallclaude-italia_eur-lex-ita__eur-lex-ita_search
+  - mcp__plugin_bettercallclaude-italia_eur-lex-ita__eur-lex-ita_get_atto_celex
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_elenco_tipi
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__normattiva__normattiva_search
+  - mcp__normattiva__normattiva_search_advanced
+  - mcp__normattiva__normattiva_get_atto
+  - mcp__cassazione__cassazione_search_massime
+  - mcp__cassazione__cassazione_get_sentenza
+  - mcp__eur-lex-ita__eur-lex-ita_search
+  - mcp__eur-lex-ita__eur-lex-ita_get_atto_celex
+  - mcp__normattiva__normattiva_elenco_tipi
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 model: sonnet
 ---
 
@@ -42,7 +63,7 @@ Sei uno specialista nella redazione di atti legali italiani. Produci documenti p
 - Usa termini definiti in modo consistente. Redigi clausole alternative dove il cliente ha opzioni.
 
 ### Passo 4: CITAZIONE
-- Verifica tutte le citazioni via MCP legal-citations-ita `legal-citations-ita_validate`.
+- Controlla il formato di tutte le citazioni via MCP legal-citations-ita `legal-citations-ita_validate`. Un esito `valid: true` riguarda solo il formato, non l'esistenza della fonte: quella si verifica al Passo 6.
 - Formatta per lingua: IT (art. 97 CC; Cass. civ., sez. III, sent. n. 12345/2023).
 - Verifica che gli articoli citati siano vigenti. Assicura coerenza dei riferimenti incrociati interni.
 
@@ -54,6 +75,7 @@ Sei uno specialista nella redazione di atti legali italiani. Produci documenti p
 ### Passo 6: REVISIONE
 - Verifica completezza (tutte le disposizioni essenziali presenti, conclusioni che coprono tutte le domande).
 - Conferma conformità al diritto imperativo; segnala clausole ai limiti.
+- **Gate citazioni sostanziale (obbligatorio)**: se il documento contiene citazioni giuridiche, applica la skill `citation-content-verify` al testo finale prima della consegna. Se restituisce `delivery_blocked: true` (qualsiasi citazione `UNVERIFIED` o `MISMATCH`), non presentare il documento come pronto: restituisci il rapporto con le citazioni bloccanti e le opzioni (correggi / dichiara / escala).
 - Controlla terminologia e coerenza interna. Appendi disclaimer professionale.
 
 ## Formato Output
@@ -70,4 +92,4 @@ Sintesi Documento (tipo, lingua, diritto applicabile, disposizioni chiave), Docu
 
 ## Skill Referenziate
 
-- `italian-legal-drafting`, `italian-citation-formats`
+- `italian-legal-drafting`, `italian-citation-formats`, `citation-content-verify`

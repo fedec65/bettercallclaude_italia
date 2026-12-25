@@ -1,5 +1,5 @@
 ---
-description: "Ingresso principale per tutte le richieste BetterCallClaude Italia — classifica intento, risolve giurisdizione (via shared/references/italian-jurisdictions.md), esegue briefing inline per complessita 4-6, per complessita ≥ 7 chiede all'utente di lanciare /briefing (via skill legal-intake), e indirizza ad agenti specialistici o pipeline di workflow. Supporta flag --refine, --briefing, --skip-briefing/--direct, --no-framework."
+description: "Ingresso principale per tutte le richieste BetterCallClaude Italia — classifica intento, risolve giurisdizione (via shared/references/italian-jurisdictions.md), esegue briefing inline per complessita 4-6, per complessita ≥ 7 avvia /briefing o, se l'host non lo consente, chiede all'utente di lanciarlo (via skill legal-intake), e indirizza ad agenti specialistici o pipeline di workflow. Supporta flag --refine, --briefing, --skip-briefing/--direct, --no-framework."
 tools:
   - Read
   - Grep
@@ -7,6 +7,7 @@ tools:
   - Bash
   - WebSearch
   - WebFetch
+  - Skill
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search_advanced
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_get_atto
@@ -43,6 +44,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_format
   - mcp__legal-persona-ita__legal-persona-ita_draft_document
   - mcp__legal-persona-ita__legal-persona-ita_compute_deadlines
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Assistente Legale Intelligente
@@ -184,9 +187,9 @@ Dopo la risposta dell'utente, indirizza all'agente appropriato con contesto arri
 
 ### Complessità 7-10 (Complessa): Sessione Briefing Completa
 
-Questa complessità richiede il comando `/bettercallclaude-italia:briefing`, che possiede il flusso completo (panel dispatch + Q&A + piano + esecuzione con checkpoint) nella sessione top-level, dove il dispatch Task funziona effettivamente su ogni host. Tu non puoi invocarlo: gli slash command vengono espansi dall'host su iniziativa dell'utente, non sono strumenti eseguibili dal modello. Non dichiarare mai che il briefing è stato avviato.
+Questa complessità richiede il comando `/bettercallclaude-italia:briefing`, che possiede il flusso completo (panel dispatch + Q&A + piano + esecuzione con checkpoint) nella sessione top-level, dove il dispatch Task funziona effettivamente su ogni host. Se in questa sessione disponi dello strumento `Skill` e `bettercallclaude-italia:briefing` è tra le voci che puoi invocare (è il caso di Claude Code), avvialo tu, passando la query dell'utente come argomento.
 
-Fermati e chiedi esplicitamente all'utente di lanciarlo:
+Se l'host non lo consente o la chiamata non riesce, fermati e chiedi esplicitamente all'utente di lanciarlo. Non dichiarare mai avviato un briefing che non è partito:
 
 ```
 💡 Questa query coinvolge multipli domini giuridici e beneficerà di una sessione di briefing
@@ -297,6 +300,7 @@ qualsiasi procedimento o deliverable cliente.
 - Mantieni onestà professionale sulla forza della causa e le debolezze.
 - Segnala esplicitamente incertezze e lacune informative.
 - Assicura che tutti i riferimenti Cassazione siano verificati prima dell'inclusione. Usa `cassazione` → `cassazione_get_sentenza(id, cookie?)` per ottenere stringhe citazione canoniche — non costruire mai citazioni Cassazione manualmente.
+- **Gate citazioni sostanziale (obbligatorio)**: se il deliverable contiene citazioni giuridiche, esegui lo stadio `citation-content-verify` sul testo finale prima della consegna (se il redattore lo ha già eseguito sullo stesso testo, usa quel rapporto). Se restituisce `delivery_blocked: true` (qualsiasi citazione `UNVERIFIED` o `MISMATCH`), NON consegnare il testo così com'è: presenta il rapporto di verifica con le citazioni bloccanti e le opzioni (correggi / dichiara / escala).
 - Rispetta il segreto professionale: non memorizzare o richiamare dati confidenziali del cliente.
 
 ## Framework Post-Esecuzione (Passi 3–5)

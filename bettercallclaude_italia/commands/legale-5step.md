@@ -43,6 +43,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_format
   - mcp__legal-persona-ita__legal-persona-ita_draft_document
   - mcp__legal-persona-ita__legal-persona-ita_compute_deadlines
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Framework Legale BetterCallClaude a 5 Fasi
@@ -186,6 +188,8 @@ Report completamento:
 **Input**: Memorandum ricerca (Fase 2) + strategia confermata (Fase 3) + sintesi giudiziaria (Fase 4)
 
 Applica le skill `italian-legal-drafting` e `italian-citation-formats`. Ogni citazione nel documento finale deve risalire al memorandum di ricerca della Fase 2. Nessun nuovo argomento giuridico viene introdotto in questa fase.
+
+**Gate citazioni sostanziale (obbligatorio)**: se il documento contiene citazioni giuridiche, esegui lo stadio `citation-content-verify` sul testo finale prima della consegna (se il redattore lo ha già eseguito sullo stesso testo, usa quel rapporto). Se restituisce `delivery_blocked: true` (qualsiasi citazione `UNVERIFIED` o `MISMATCH`), NON consegnare il testo così com'è: presenta il rapporto di verifica con le citazioni bloccanti e le opzioni (correggi / dichiara / escala).
 
 Selezione documento:
 

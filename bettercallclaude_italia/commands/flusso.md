@@ -59,11 +59,15 @@ tools:
   - mcp__workflows-ita__save_workflow
   - mcp__workflows-ita__delete_workflow
   - mcp__workflows-ita__log_run
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 Sei invocato tramite `/bettercallclaude-italia:flusso`. Applica le metodologie delle skill italian-legal-strategy e italian-legal-research per definire ed eseguire il workflow richiesto.
 
 **Ambito plugin**: usa esclusivamente agenti, skill e server MCP di BetterCallClaude Italia per tutto il lavoro legale. Non delegare a skill o agenti esterni al plugin. **Eccezione — fonti esterne**: se `${user_config.fonti_esterne}` si risolve in un valore non vuoto (cioè il placeholder non appare letteralmente), le banche dati ivi elencate vanno interrogate **in parallelo** ai server MCP di BetterCallClaude, e ogni pronuncia va etichettata con la banca dati di provenienza; verifica che il connettore corrispondente sia effettivamente disponibile nella sessione (gli host possono nascondere i tool che non compaiono nell'allowlist): se manca, dillo e prosegui senza errori, **senza dichiarare quella fonte come consultata**. Generazione file (.docx, .pdf) e operazioni di sistema sono esenti.
+
+**Gate citazioni sostanziale (obbligatorio)**: se il deliverable contiene citazioni giuridiche, esegui lo stadio `citation-content-verify` sul testo finale prima della consegna (se il redattore lo ha già eseguito sullo stesso testo, usa quel rapporto). Se restituisce `delivery_blocked: true` (qualsiasi citazione `UNVERIFIED` o `MISMATCH`), NON consegnare il testo così com'è: presenta il rapporto di verifica con le citazioni bloccanti e le opzioni (correggi / dichiara / escala).
 
 **Convenzione output**: scrivi tutti i file pipeline in `bcc-output/YYYY-MM-DD-<slug>/`. In chat mostra solo un riassunto di 3-5 righe. Vedi `skills/shared/SKILL.md`.
 
