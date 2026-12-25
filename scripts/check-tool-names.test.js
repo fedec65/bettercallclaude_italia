@@ -221,6 +221,42 @@ t('non segnala un nome gia\' qualificato con il prefisso MCP', () => {
   assert.strictEqual(r.code, 0, 'i nomi mcp__ sono gia\' qualificati, output:\n' + r.output);
 });
 
+console.log('check-tool-names: agenti che applicano una skill');
+
+// Un agente riceve una skill in due modi: `Skill` in `tools` (la carica quando
+// serve) o il campo `skills` (precaricata all'avvio). In entrambi i casi la
+// esegue solo se ha anche gli strumenti che la skill dichiara.
+const AGENT_SKILLS = [
+  { agent: 'citation.md', preload: true, skills: ['citation-content-verify'] },
+  { agent: 'web-research-specialist.md', preload: true, skills: ['legal-web-research'] },
+  { agent: 'orchestrator.md', preload: false, skills: ['citation-content-verify'] },
+  { agent: 'researcher.md', preload: false, skills: ['italgiure-search', 'italgiure-browser'] },
+];
+
+/** Voci di un campo elenco del frontmatter (`tools`, `skills`). */
+function frontmatterList(rel, field) {
+  const content = fs.readFileSync(path.join(ROOT, 'bettercallclaude_italia', rel), 'utf8');
+  const m = content.split(/^---\r?$/m)[1].match(new RegExp('^' + field + ':\\r?\\n((?:  - .*\\r?\\n)+)', 'm'));
+  return m ? m[1].trim().split(/\r?\n/).map(l => l.trim().slice(2)) : [];
+}
+
+for (const { agent, preload, skills } of AGENT_SKILLS) {
+  t('agents/' + agent + ' riceve e puo\' eseguire ' + skills.join(', '), () => {
+    const tools = frontmatterList('agents/' + agent, 'tools');
+    if (preload) {
+      assert.deepStrictEqual(frontmatterList('agents/' + agent, 'skills'), skills, 'skill non precaricata');
+    } else {
+      assert.ok(tools.includes('Skill'), 'manca lo strumento Skill');
+    }
+    for (const s of skills) {
+      const needed = frontmatterList('skills/' + s + '/SKILL.md', 'tools');
+      assert.ok(needed.length > 0, 'nessuno strumento letto da ' + s);
+      const missing = needed.filter(x => !tools.includes(x));
+      assert.deepStrictEqual(missing, [], s + ', strumenti mancanti: ' + missing.join(', '));
+    }
+  });
+}
+
 console.log('check-tool-names: argomenti');
 
 t('rifiuta una directory inesistente', () => {

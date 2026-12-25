@@ -6,6 +6,8 @@ tools:
   - Grep
   - Glob
   - Bash
+skills:
+  - legal-web-research
 model: inherit
 ---
 
