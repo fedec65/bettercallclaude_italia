@@ -7,6 +7,7 @@ tools:
   - Grep
   - Glob
   - Bash
+  - Skill
   - WebSearch
   - WebFetch
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search
@@ -41,6 +42,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
   - mcp__citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_elenco_tipi
+  - mcp__normattiva__normattiva_elenco_tipi
 model: opus
 ---
 
