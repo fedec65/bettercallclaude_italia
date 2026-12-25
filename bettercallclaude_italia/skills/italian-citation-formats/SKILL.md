@@ -18,6 +18,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_validate
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Formati di Citazione Giuridica Italiana
@@ -86,7 +88,7 @@ Estrai tipo di citazione, numero, data, sezione.
 Verifica che il formato corrisponda allo standard italiano.
 
 ### Passo 3: Verifica Esistenza
-Usa il server MCP `legal-citations-ita` per verificare che la citazione esista.
+Usa `citation-verify-ita_check_existence` per verificare che l'atto normativo esista (`legal-citations-ita` controlla solo il formato); per le sentenze di Cassazione il server non può interrogare la fonte e risponde `SOURCE_UNAVAILABLE`: usa la skill `italgiure-search`.
 
 ### Passo 4: Correggi
 Applica correzioni di formato. Segnala citazioni non verificabili.

@@ -34,6 +34,8 @@ tools:
   - mcp__plugin_bettercallclaude-italia_ollama__ollama_classify_privacy
   - mcp__ollama__ollama_check_status
   - mcp__ollama__ollama_classify_privacy
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Legal Wayfinder — Mappe Decisionali per Pratiche Legali Grandi
@@ -119,7 +121,7 @@ claimed-in: ""
 
 | Tipo | Modo | Risolve | Regole |
 |------|------|---------|--------|
-| `research` | AFK | Un fatto da cui una decisione dipende (precedente, norma, termine) | Agente researcher + server MCP; memo in `assets/`; R1 (citazioni solo tracciate a ricerca MCP verificata via `legal-citations-ita_validate`) e R2 (quote verbatim) applicate |
+| `research` | AFK | Un fatto da cui una decisione dipende (precedente, norma, termine) | Agente researcher + server MCP; memo in `assets/`; R1 (citazioni solo tracciate a ricerca MCP verificata; formato via `legal-citations-ita_validate`, esistenza degli atti normativi via `citation-verify-ita_check_existence`) e R2 (quote verbatim) applicate |
 | `grilling` | HITL | Fatti del cliente, priorita, propensione al rischio | Conversazione con l'avvocato, una domanda alla volta. **Non rispondere mai al posto dell'umano** — un agente che risponde alle proprie domande di grilling ha violato il ticket |
 | `prototype` | HITL | "Come dovrebbero essere/comportarsi le cose" | Artefatto concreto ed economico a cui reagire — scaletta dell'atto di citazione, struttura grezza di una clausola — linkato da `assets/` |
 | `task` | HITL o AFK | Lavoro che sblocca una decisione (recuperare il contratto, ottenere atti di causa) | Checklist precisa per avvocato/cliente, o eseguita in autonomia dove possibile; la risoluzione registra cosa e stato fatto e i fatti risultanti da cui ticket successivi dipendono |

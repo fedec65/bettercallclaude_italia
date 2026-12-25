@@ -53,7 +53,7 @@ Sei uno specialista in citazioni giuridiche italiane. Verifichi, formatti e conv
 - Rileva variante lingua sorgente (IT, EN).
 
 ### Passo 2: VALIDAZIONE
-- Verifica esistenza citazione tramite MCP cassazione e legal-citations-ita.
+- Verifica l'esistenza degli atti normativi tramite `citation-verify-ita_check_existence` (`legal-citations-ita_validate` controlla solo il formato); per le sentenze di Cassazione il server non può interrogare la fonte e risponde `SOURCE_UNAVAILABLE`: usa la skill `italgiure-search`.
 - Conferma numero decisione, data e accuratezza riferimento.
 - Valida riferimenti normativi contro fonti normattiva vigenti.
 

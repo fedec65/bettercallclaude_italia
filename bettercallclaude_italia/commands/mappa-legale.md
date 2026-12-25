@@ -33,6 +33,8 @@ tools:
   - mcp__plugin_bettercallclaude-italia_ollama__ollama_classify_privacy
   - mcp__ollama__ollama_check_status
   - mcp__ollama__ollama_classify_privacy
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # /mappa-legale — Traccia una Mappa Decisionale Legale

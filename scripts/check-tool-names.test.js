@@ -239,6 +239,44 @@ t('il corpus reale del plugin non ha riferimenti rotti in prosa', () => {
   assert.strictEqual(r.code, 0, 'output:\n' + r.output);
 });
 
+console.log('check-tool-names: gate citazioni prima della consegna');
+
+// Il gate va richiamato nel testo E deve essere eseguibile: senza i tool della
+// skill nell'allowlist il testo puo' essere consegnato senza verifica.
+const GATE_SKILL = 'citation-content-verify';
+
+function splitFrontmatter(rel) {
+  const content = fs.readFileSync(path.join(ROOT, 'bettercallclaude_italia', rel), 'utf8');
+  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  assert.ok(m, 'frontmatter mancante in ' + rel);
+  const tools = m[1].split(/\r?\n/).filter(l => /^  - /.test(l)).map(l => l.slice(4).trim());
+  return { tools, body: m[2] };
+}
+
+const gateMcpTools = splitFrontmatter('skills/' + GATE_SKILL + '/SKILL.md').tools.filter(x => x.startsWith('mcp__'));
+
+for (const rel of [
+  'commands/legale.md',
+  'commands/legale-5step.md',
+  'commands/redazione.md',
+  'commands/flusso.md',
+  'commands/briefing.md',
+  'commands/legale-loop.md',
+  'agents/drafter.md',
+]) {
+  t(rel + ' richiama il gate e ha i tool per eseguirlo', () => {
+    const { tools, body } = splitFrontmatter(rel);
+    assert.ok(body.includes(GATE_SKILL), 'il testo non richiama ' + GATE_SKILL);
+    assert.ok(gateMcpTools.length > 0, 'nessun tool MCP letto dalla skill');
+    const missing = gateMcpTools.filter(x => !tools.includes(x));
+    assert.deepStrictEqual(missing, [], 'tool mancanti: ' + missing.join(', '));
+  });
+}
+
+t('il drafter puo\' caricare la skill del gate', () => {
+  assert.ok(splitFrontmatter('agents/drafter.md').tools.includes('Skill'));
+});
+
 cleanupTempDirs();
 
 console.log('');

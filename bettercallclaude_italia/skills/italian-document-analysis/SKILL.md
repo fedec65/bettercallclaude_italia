@@ -24,6 +24,8 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_validate
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_citation-verify-ita__citation-verify-ita_check_existence
+  - mcp__citation-verify-ita__citation-verify-ita_check_existence
 ---
 
 # Analisi Documentale Italiana
@@ -84,7 +86,7 @@ Estrai e categorizza:
 
 ### Passo 6: VERIFICA CITAZIONI
 - Estrai tutte le citazioni normative e giurisprudenziali.
-- Verifica formato ed esistenza via MCP legal-citations-ita.
+- Verifica il formato via MCP legal-citations-ita e l'esistenza degli atti normativi via `citation-verify-ita_check_existence`; per le sentenze di Cassazione il server non può interrogare la fonte e risponde `SOURCE_UNAVAILABLE`: usa la skill `italgiure-search`.
 - Segnala citazioni obsolete o errate.
 
 ## Formato Output
